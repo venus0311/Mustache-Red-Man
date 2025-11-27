@@ -1,12 +1,14 @@
 <template>
     <div class="home">
-        <HeroBanner />
+        <!-- <HeroBanner /> -->
         <div class="second-bar-section">
-            <Header />
-            <img src="@/assets/img/banner/secondBar.png" alt="Second Bar" class="second-bar-image" />
-            <button class="play-now-button" @click="showSignupModal = true">
-                PLAY NOW
-            </button>
+            <!-- <Header /> -->
+                    <img
+                        v-bind:src="carouselImages[currentIndex]"
+                        alt="Second Bar"
+                        class="second-bar-image"
+                    /> 
+                
         </div>
         
         <!-- Signup Modal -->
@@ -23,14 +25,7 @@
             @switch-to-signup="handleSignUpRequest"
         />
         <PopularGames />
-        <AllGames />
-        <CasinoPanels />
-        <div class="live-feed-section">
-            <LiveFeed />
-            <div class="image-container">
-                <img src="@/assets/img/ppl_Img.png" alt="People Image" class="people-image" />
-            </div>
-        </div>
+        <Bets />
     </div>
 </template>
 
@@ -43,13 +38,14 @@
     import AllGames from '@/components/AllGames';
     import CasinoPanels from '@/components/CasinoPanels';
     import LiveFeed from '@/components/LiveFeed';
-
+    import Bets from '@/components/bets/Bets';
     export default {
         name: 'Home',
         metaInfo: {
             title: 'Mustache Casino: The Ultimate Gaming Experience'
         },
         components: {
+            Bets,
             HeroBanner,
             Header,
             SignupModal,
@@ -62,7 +58,12 @@
         data() {
             return {
                 showSignupModal: false,
-                showSignInModal: false
+                showSignInModal: false,
+                carouselImages: [
+                    require('@/assets/img/banner/theTitle_001.png'),
+                ],
+                currentIndex: 0,
+                autoplayTimer: null
             }
         },
         methods: {
@@ -73,16 +74,35 @@
             handleSignUpRequest() {
                 this.showSignInModal = false;
                 this.showSignupModal = true;
+            },
+            nextSlide() {
+                if(this.carouselImages.length <= 1) return;
+                this.currentIndex = (this.currentIndex + 1) % this.carouselImages.length;
+            },
+            goToSlide(index) {
+                this.currentIndex = index;
+            },
+            startAutoplay() {
+                if(this.autoplayTimer !== null || this.carouselImages.length <= 1) return;
+                this.autoplayTimer = setInterval(this.nextSlide, 4000);
+            },
+            stopAutoplay() {
+                if(this.autoplayTimer !== null) {
+                    clearInterval(this.autoplayTimer);
+                    this.autoplayTimer = null;
+                }
             }
         },
         mounted() {
             // Listen for sign in modal requests from Header
             this.$root.$on('open-signin-modal', this.handleSignInRequest);
             this.$root.$on('open-signup-modal', this.handleSignUpRequest);
+            this.startAutoplay();
         },
         beforeDestroy() {
             this.$root.$off('open-signin-modal', this.handleSignInRequest);
             this.$root.$off('open-signup-modal', this.handleSignUpRequest);
+            this.stopAutoplay();
         }
     }
 </script>
@@ -91,10 +111,11 @@
     .home {
         width: 100%;
         min-height: 100vh;
+        margin-top: 100px;
         /*
         background: var(--bg-primary) url('~@/assets/img/main_bg.svg') no-repeat center center;
         */
-        background-size: cover;
+        background-size: contain;
         background-attachment: fixed;
     }
 
@@ -103,7 +124,7 @@
         /*width: 100%; */
         display: flex;
         flex-direction: column;
-        margin: -47px 100px 0 100px;
+        margin: 10px 100px 0 100px;
         padding: 0;
         border-radius: var(--radius-lg);
         overflow: visible;
@@ -121,14 +142,77 @@
         border-radius: var(--radius-lg) var(--radius-lg) 0 0;
     }
 
+    .second-bar-carousel {
+        position: relative;
+        width: 100%;
+        border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+        overflow: hidden;
+        height: 300px;
+    }
+
+    .carousel-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+    }
+
     .second-bar-image {
         width: 100%;
-        height: auto;
+        height: 100%;
         display: block;
-        object-fit: cover;
+        object-fit: contain;
         border-radius: 0 0 var(--radius-lg) var(--radius-lg);
     }
 
+    .carousel-dots {
+        position: absolute;
+        bottom: 14px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 8px;
+        z-index: 2;
+    }
+
+    .carousel-dots span {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.4);
+        cursor: pointer;
+        transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .carousel-dots span.active {
+        background: var(--accent-yellow);
+        transform: scale(1.1);
+    }
+
+    .fade-enter-active, .fade-leave-active {
+        transition: opacity 0.5s ease;
+    }
+    .fade-enter, .fade-leave-to {
+        opacity: 0;
+    }
+
+    /* Responsive fixed heights */
+    @media only screen and (max-width: 1024px) {
+        .second-bar-carousel {
+            height: 260px;
+        }
+    }
+
+    @media only screen and (max-width: 768px) {
+        .second-bar-carousel {
+            height: 220px;
+        }
+    }
+
+    @media only screen and (max-width: 480px) {
+        .second-bar-carousel {
+            height: 180px;
+        }
+    }
     .play-now-button {
         position: absolute;
         top: 77%;

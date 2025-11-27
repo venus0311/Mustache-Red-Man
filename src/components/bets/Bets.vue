@@ -83,7 +83,7 @@
 <style scoped>
     .bets {
         width: 1050px;
-        margin-top: 50px;
+        margin: 50px auto 0;
     }
 
     .bets .bets-nav {

@@ -15,11 +15,6 @@
                         <span class="title-text">MUSTACHE CASINO</span>
                     </h1>
                 </div>
-                <div class="hero-right" v-if="authUser.user === null">
-                    <button class="hero-play-button" @click="showSignupModal = true">
-                        REGISTER NOW
-                    </button>
-                </div>
             </div>
         </div>
         
