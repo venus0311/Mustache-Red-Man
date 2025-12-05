@@ -179,7 +179,7 @@
         flex-direction: column;
         background: var(--bg-menu-sidebar);
         backdrop-filter: blur(10px);
-        z-index: 90;
+        z-index: 40;
         transition: transform 0.3s ease;
         padding-top: var(--spacing-md);
     }

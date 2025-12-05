@@ -65,11 +65,11 @@ const routes = [
         name: 'Crash',
         component: Crash
     },
-    {
-        path: '/roll',
-        name: 'Roll',
-        component: Roll
-    },
+    // {
+    //     path: '/roll',
+    //     name: 'Roll',
+    //     component: Roll
+    // },
     {
         path: '/blackjack',
         component: Blackjack,

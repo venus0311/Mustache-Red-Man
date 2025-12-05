@@ -196,11 +196,13 @@
         height: calc(100% - 80px);
         position: fixed;
         right: 325px;
+        left: 240px;
+        top: 80px;
         overflow-x: hidden;
         overflow-y: scroll;
         scrollbar-width: none;
         -ms-overflow-style: none;
-         background: var(--bg-primary-blue);
+        background: var(--bg-primary-blue);
         transition: right 0.3s ease, width 0.3s ease, left 0.3s ease;
     }
 
